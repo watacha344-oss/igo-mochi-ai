@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7d9df">
+<title>もちご</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="iconbtn" id="back" aria-label="もどる" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="brand" id="brand">もちご</div>
+  <div class="vtitle" id="vtitle"></div>
+  <button class="iconbtn" id="snd" aria-label="音のオン・オフ" aria-pressed="true">
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- ホーム：いつも「AIと対局」「もんだい」「まなぶ」 -->
+  <section class="view" id="v-home">
+    <div class="home">
+      <div class="home-title">
+        <h1>もちご</h1>
+        <p>おもちで覚える、はじめての囲碁</p>
+      </div>
+      <div class="home-board" id="homeBoard"></div>
+      <nav class="menu" aria-label="メニュー">
+        <button class="mcard c-ichigo" data-go="setup"><span class="mic" data-ic="vs"></span><span class="mt">AIと対局</span><span class="ms" id="subPlay">9路・13路</span></button>
+        <button class="mcard c-matcha" data-go="plist"><span class="mic" data-ic="q"></span><span class="mt">もんだい</span><span class="ms" id="subProb"></span></button>
+        <button class="mcard c-kinako" data-go="learn"><span class="mic" data-ic="learn"></span><span class="mt">まなぶ</span><span class="ms" id="subLearn"></span></button>
+      </nav>
+    </div>
+    <footer class="foot">
+      <label class="sw"><input type="checkbox" id="optConfirm"> <span>2回タップで置く（まちがい防止）</span></label>
+      <button class="linkbtn" id="resetAll">進み具合をリセット</button>
+      <span class="proto">プロトタイプ版・AIは端末の中で動きます</span>
+    </footer>
+  </section>
+
+  <!-- 対局の設定 -->
+  <section class="view" id="v-setup" hidden>
+    <div class="setup">
+      <div class="field"><div class="flabel">盤の大きさ</div><div class="seg" id="sSize"><button data-v="9" class="on">9路</button><button data-v="13">13路</button></div></div>
+      <div class="field"><div class="flabel">あいて</div><div class="levels" id="sLevel"></div></div>
+      <div class="field"><div class="flabel">あなたの色</div><div class="seg" id="sColor"><button data-v="1" class="on">黒（先番）</button><button data-v="2">白</button></div></div>
+      <div class="field"><div class="flabel">置き石（ハンデ）</div><div class="seg" id="sHandi"><button data-v="0" class="on">なし</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div>
+      <div class="field"><div class="flabel">おたすけ</div>
+        <label class="sw"><input type="checkbox" id="aAtari" checked> <span>アタリをおしえる</span></label>
+        <label class="sw"><input type="checkbox" id="aUndo" checked> <span>待った</span></label>
+        <label class="sw"><input type="checkbox" id="aHint" checked> <span>ヒント</span></label>
+        <label class="sw"><input type="checkbox" id="aBar" checked> <span>形勢グラフ</span></label>
+      </div>
+      <p class="note" id="komiNote">コミ6目半（日本ルール）</p>
+      <button class="big c-ichigo" id="startGame">対局をはじめる</button>
+    </div>
+  </section>
+
+  <!-- 対局 -->
+  <section class="view" id="v-game" hidden>
+    <div class="play">
+      <div class="boardwrap"><div class="board" id="gBoard"></div></div>
+      <aside class="side">
+        <div class="players">
+          <div class="pl" id="plB"><span class="pav" data-av="1"></span><span class="pn"></span><span class="pc">アゲハマ <b>0</b></span></div>
+          <div class="pl" id="plW"><span class="pav" data-av="2"></span><span class="pn"></span><span class="pc">アゲハマ <b>0</b></span></div>
+        </div>
+        <div class="bar" id="gBar" title="形勢"><div class="bar-b"></div><span class="bar-t"></span></div>
+        <div class="msg" id="gMsg" aria-live="polite"></div>
+        <div class="think" id="gThink" hidden><span></span></div>
+        <div class="ctrls" id="gCtrls">
+          <button class="btn c-sky" id="gPass">パス</button>
+          <button class="btn" id="gUndo">待った</button>
+          <button class="btn" id="gHint">ヒント</button>
+          <button class="btn ghosty" id="gResign">投了する</button>
+        </div>
+        <div class="ctrls" id="gScore" hidden>
+          <button class="btn c-ichigo" id="gDone">これで数える</button>
+          <button class="btn" id="gResume">対局にもどる</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- もんだい一覧 -->
+  <section class="view" id="v-plist" hidden>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <!-- もんだい -->
+  <section class="view" id="v-prob" hidden>
+    <div class="play">
+      <div class="boardwrap"><div class="board" id="pBoard"></div></div>
+      <aside class="side">
+        <div class="ptitle"><span class="pno" id="pNo"></span><h2 id="pTitle"></h2></div>
+        <p class="pgoal" id="pGoal"></p>
+        <div class="msg" id="pMsg" aria-live="polite"></div>
+        <div class="ctrls" id="pCtrls"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- まなぶ：すごろくマップ -->
+  <section class="view" id="v-learn" hidden>
+    <div class="map" id="map"></div>
+  </section>
+
+  <!-- レッスン -->
+  <section class="view" id="v-lesson" hidden>
+    <div class="play">
+      <div class="boardwrap"><div class="board" id="lBoard"></div></div>
+      <aside class="side">
+        <div class="dots" id="lDots"></div>
+        <div class="teacher">
+          <div class="tav" id="tAv"></div>
+          <div class="bubble" id="lText" aria-live="polite"></div>
+        </div>
+        <div class="ctrls" id="lCtrls"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/problems.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/boardview.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

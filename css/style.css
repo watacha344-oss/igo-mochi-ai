@@ -1,0 +1,173 @@
+/* VOICE   あたたかく、子どもにも大人にもやさしい和菓子屋さんの遊び道具
+   IDEA    和菓子屋の木の盆にならんだおもち：碁盤は木のお盆、石はつきたてのおもち
+   PICTURE 表情のあるもちが合体したり、あせったりする碁盤そのもの
+   COLOUR  さくら色の地、木目の盤、いちご・抹茶・きなこ・あんこの4色
+   TYPE    Mochiy Pop One（見出し）＋ M PLUS Rounded 1c（本文）
+   LAYOUT  上に小さな見出し、盤が主役。PCは盤＋右の操作パネル、スマホは盤→操作の縦並び */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbe7eb,#241a1d);--panel:light-dark(#fffaf8,#33282b);--ink:light-dark(#4a2f2a,#f7ebe6);--sub:light-dark(#8a645c,#cdb4ac);
+--line:light-dark(#efd0d6,#4a3a3e);--wood1:light-dark(#f0cf9c,#d2a874);--wood2:light-dark(#e2b479,#b98b55);--grid:#6b4a33;
+--ichigo:#e5485d;--matcha:#6f9a4a;--kinako:#d99a2b;--anko:#7a4a42;--sakura:#f4a3b5;--sky:#3f9be0;
+--mo-out:#4a2f2a;--mo-b:#3a3236;--mo-w:#fffdf8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;word-break:auto-phrase;line-break:strict;background:var(--bg);color:var(--ink);font:500 16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-top:max(10px,env(safe-area-inset-top));background:var(--bg)}
+.brand{font:400 24px/1 "Mochiy Pop One",sans-serif;color:var(--ichigo);letter-spacing:.02em}
+.vtitle{font-weight:800;font-size:18px;flex:1}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);display:grid;place-items:center;box-shadow:0 2px 0 var(--line)}
+#snd[aria-pressed=false] #sndw{opacity:.15}
+main{padding:0 max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto}
+
+/* ホーム */
+.home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"t t" "b m";gap:18px 32px;align-items:center;padding-top:4px}
+.home-title{grid-area:t}
+.home-title h1{font:400 clamp(44px,7vw,64px)/1.05 "Mochiy Pop One",sans-serif;margin:0;color:var(--ichigo);letter-spacing:.01em}
+.home-title p{margin:6px 0 0;font-weight:800;color:var(--sub);font-size:17px}
+.home-board{grid-area:b;width:100%;max-width:520px;justify-self:center}
+.menu{grid-area:m;display:grid;gap:14px}
+.mcard{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;border:0;border-radius:26px;padding:16px 20px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16);transition:transform .12s}
+.mcard:hover{transform:translateY(-2px)}.mcard:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+.mic{grid-row:1/3;width:76px;height:76px}
+.mt{font:400 clamp(24px,3vw,30px)/1.15 "Mochiy Pop One",sans-serif}
+.ms{font-weight:700;opacity:.95;font-size:15px}
+.c-ichigo{background:var(--ichigo);color:#fff}.c-matcha{background:var(--matcha);color:#fff}.c-kinako{background:var(--kinako);color:#fff}.c-anko{background:var(--anko);color:#fff}.c-sakura{background:#e07a93;color:#fff}.c-sky{background:var(--sky);color:#fff}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:28px;padding-top:14px;border-top:2px dashed var(--line);color:var(--sub);font-size:14px}
+.proto{margin-left:auto}
+.linkbtn{background:none;border:0;color:var(--sub);text-decoration:underline;min-height:44px}
+.sw{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:700}
+.sw input{width:22px;height:22px;accent-color:var(--ichigo)}
+
+/* 盤 */
+.bv svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.wood{fill:var(--wood1)}
+.wood-edge{fill:none;stroke:var(--wood2);stroke-width:5}
+.grid{stroke:var(--grid);stroke-width:1.6;fill:none;stroke-linecap:round}
+.star{fill:var(--grid)}
+.coord{font:700 13px "M PLUS Rounded 1c",sans-serif;fill:#7a5638;text-anchor:middle}
+.mo-o{fill:var(--mo-out);stroke:var(--mo-out);stroke-width:5;stroke-linejoin:round}
+.mo-b{fill:var(--mo-b)}.mo-w{fill:var(--mo-w)}
+.mo-hl{fill:#fff;opacity:.3}
+.tb{fill:var(--mo-b);stroke:var(--mo-out);stroke-width:1.5}.tw{fill:var(--mo-w);stroke:var(--mo-out);stroke-width:1.5}
+.bub circle{fill:#cdeefe;stroke:#58ade0;stroke-width:2}.bub .bub-hl{fill:#fff;stroke:none}
+.lastm{fill:var(--ichigo);stroke:#fff;stroke-width:2}
+.mk-x{stroke:var(--ichigo);stroke-width:4;stroke-linecap:round;fill:none}
+.mk-star{fill:#ffd23f;stroke:#b8860b;stroke-width:1.5}
+.mk-eye{fill:none;stroke:var(--matcha);stroke-width:3;stroke-dasharray:4 4}
+.mk-hint{fill:rgba(63,155,224,.18);stroke:var(--sky);stroke-width:3}
+.mk-hint-t{font:800 16px "M PLUS Rounded 1c",sans-serif;fill:#1f5f99;text-anchor:middle}
+.mk-ok{fill:none;stroke:var(--matcha);stroke-width:4}
+.deadg{opacity:.55}
+.ghost{opacity:.4;pointer-events:none}.ghost.pending{opacity:.75}
+.drop{animation:drop .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{0%{transform:scale(1.35,.6)}55%{transform:scale(.9,1.12)}100%{transform:none}}
+.shake{animation:shake .5s ease-in-out infinite alternate}
+@keyframes shake{from{transform:translateX(-1.2px)}to{transform:translateX(1.2px)}}
+.bye{animation:bye .75s ease-in forwards;pointer-events:none}
+@keyframes bye{0%{transform:none;opacity:1}40%{transform:translateY(-14px) scale(1.08)}100%{transform:translateY(-46px) scale(.5);opacity:0}}
+.refuse{animation:refuse .6s ease-in-out forwards;pointer-events:none}
+@keyframes refuse{0%{opacity:.85;transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{opacity:.6;transform:translateX(3px)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.drop,.shake,.bye,.refuse{animation:none}.bye,.refuse{opacity:0}}
+
+/* 対局・問題・レッスン共通の2カラム */
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:22px;align-items:start}
+.boardwrap{display:flex;justify-content:center}
+.board{width:min(100%,calc(100svh - 110px));max-width:720px}
+.side{display:grid;gap:14px;background:var(--panel);border-radius:24px;padding:18px;box-shadow:0 4px 0 var(--line)}
+.players{display:grid;gap:8px}
+.pl{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;border:3px solid transparent}
+.pl.turn{border-color:var(--sakura);background:color-mix(in srgb,var(--sakura) 14%,transparent)}
+.pav{width:48px;height:48px}
+.pn{font-weight:800;line-height:1.25}.pn small{display:block;font-weight:700;color:var(--sub);font-size:13px}
+.pc{font-size:13px;color:var(--sub);white-space:nowrap}.pc b{font-size:20px;color:var(--ink)}
+.bar{position:relative;height:26px;border-radius:13px;background:var(--mo-w);border:3px solid var(--mo-out);overflow:hidden}
+.bar-b{position:absolute;inset:0 auto 0 0;width:50%;background:var(--mo-b);transition:width .5s}
+.bar-t{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;mix-blend-mode:difference}
+.msg{min-height:52px;font-weight:700;line-height:1.5;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--kinako) 14%,transparent)}
+.msg:empty{visibility:hidden}
+.msg.good{background:color-mix(in srgb,var(--matcha) 20%,transparent)}.msg.bad{background:color-mix(in srgb,var(--ichigo) 16%,transparent)}
+.think{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.think span{display:block;height:100%;width:0;background:var(--sakura);transition:width .15s}
+.ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{min-height:48px;border-radius:16px;border:3px solid var(--line);background:var(--panel);font-weight:800;padding:6px 10px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.c-ichigo,.btn.c-sky,.btn.c-matcha,.btn.c-kinako{border-color:transparent;color:#fff}
+.btn.c-ichigo{background:var(--ichigo)}.btn.c-sky{background:var(--sky)}.btn.c-matcha{background:var(--matcha)}.btn.c-kinako{background:var(--kinako)}
+.btn.wide{grid-column:1/-1}
+.btn.ghosty{color:var(--ichigo)}
+.big{min-height:56px;border:0;border-radius:20px;font:400 20px "Mochiy Pop One",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.16);width:100%}
+
+/* 設定 */
+.setup{max-width:640px;margin:0 auto;display:grid;gap:18px;background:var(--panel);border-radius:28px;padding:22px;box-shadow:0 4px 0 var(--line)}
+.flabel{font-weight:800;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;min-width:60px;padding:6px 16px;border-radius:14px;border:3px solid var(--line);background:var(--panel);font-weight:800}
+.seg button.on{border-color:var(--ichigo);background:color-mix(in srgb,var(--ichigo) 12%,transparent)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.lv{display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:18px;border:3px solid var(--line);background:var(--panel);font-weight:800;font-size:15px;line-height:1.3}
+.lv small{font-weight:700;color:var(--sub);font-size:13px}
+.lv.on{border-color:var(--ichigo);background:color-mix(in srgb,var(--ichigo) 12%,transparent)}
+.lv svg{width:54px;height:54px}
+.note{margin:0;color:var(--sub);font-size:14px}
+
+/* 問題一覧 */
+.plist{display:grid;gap:18px;max-width:900px;margin:0 auto}
+.pcat{background:var(--panel);border-radius:24px;padding:16px 18px;box-shadow:0 4px 0 var(--line)}
+.pcat h2{margin:0 0 2px;font:400 22px/1.3 "Mochiy Pop One",sans-serif}
+.pcat p{margin:0 0 12px;color:var(--sub);font-size:14px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+.tile{aspect-ratio:1;border-radius:20px;border:3px solid var(--line);background:var(--panel);font-weight:800;font-size:20px;display:grid;place-items:center;position:relative}
+.tile.done{background:var(--mo-w);border-color:var(--matcha)}
+.tile.done::after{content:"";position:absolute;right:6px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--matcha)}
+.tile.weak{border-color:var(--ichigo)}
+.ptitle{display:flex;align-items:center;gap:10px}.ptitle h2{margin:0;font:400 22px/1.3 "Mochiy Pop One",sans-serif}
+.pno{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--matcha)}
+.pgoal{margin:0;font-weight:700}
+
+/* まなぶマップ */
+.map{display:grid;gap:18px;max-width:980px;margin:0 auto}
+.stage{border-radius:26px;padding:16px 18px 18px;color:#fff}
+.stage h2{margin:0;font:400 24px/1.3 "Mochiy Pop One",sans-serif}.stage p{margin:0 0 12px;font-weight:700;opacity:.95}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lt{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;text-align:left;min-height:64px;padding:8px 12px;border-radius:18px;border:0;background:rgba(255,255,255,.92);color:#4a2f2a;font-weight:800;line-height:1.3}
+.lt .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#4a2f2a;color:#fff;font-size:16px}
+.lt.done .num{background:var(--matcha)}
+.lt.next{outline:4px solid #fff;outline-offset:2px}
+
+/* レッスン */
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ichigo)}
+.teacher{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start}
+.tav{width:64px;height:64px}
+.bubble{position:relative;background:var(--bg);border-radius:18px;padding:12px 14px;font-weight:700;font-size:17px;line-height:1.6;min-height:96px}
+.bubble::before{content:"";position:absolute;left:-10px;top:20px;border:10px solid transparent;border-left:0;border-right-color:var(--bg)}
+.bubble.good{background:color-mix(in srgb,var(--matcha) 22%,var(--panel))}.bubble.good::before{border-right-color:color-mix(in srgb,var(--matcha) 22%,var(--panel))}
+.bubble.bad{background:color-mix(in srgb,var(--ichigo) 16%,var(--panel))}.bubble.bad::before{border-right-color:color-mix(in srgb,var(--ichigo) 16%,var(--panel))}
+
+/* モーダル */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(40,20,20,.45);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--panel);border-radius:28px;padding:22px;width:min(460px,100%);max-height:90svh;overflow:auto;display:grid;gap:14px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.mbox h2{margin:0;font:400 28px/1.2 "Mochiy Pop One",sans-serif;text-align:center}
+.mbox .mface{width:110px;height:110px;justify-self:center}
+.score{width:100%;border-collapse:collapse;font-weight:700}
+.score th,.score td{padding:6px 8px;border-bottom:2px dashed var(--line);text-align:right;white-space:nowrap}
+.score th:first-child,.score td:first-child{text-align:left}
+.score tr:last-child td{font-size:20px;border-bottom:0}
+
+@media (max-width:820px){
+  .play{grid-template-columns:minmax(0,1fr)}
+  .board{width:min(100%,calc(100svh - 300px));min-width:min(100%,300px)}
+  .home{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "b" "m"}
+  .home-board{max-width:min(100%,420px)}
+}
+@media (max-width:600px){
+  .mcard{grid-template-columns:56px minmax(0,1fr);padding:12px 16px;border-radius:22px}
+  .mic{width:56px;height:56px}
+  .proto{margin-left:0}
+  .side{padding:14px;border-radius:20px}
+  .vtitle{font-size:16px}
+}
+#lBoard{max-width:520px}#pBoard{max-width:600px}
