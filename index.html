@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7d9df">
+<meta name="theme-color" content="#fbf5ef">
 <title>もちご</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </header>
 
 <main>
-  <!-- ホーム：いつも「AIと対局」「もんだい」「まなぶ」 -->
+  <!-- ホーム：はじめての人は「まなぶ」から。もんだい・対局はその次 -->
   <section class="view" id="v-home">
     <div class="home">
       <div class="home-title">
@@ -32,9 +32,9 @@
       </div>
       <div class="home-board" id="homeBoard"></div>
       <nav class="menu" aria-label="メニュー">
-        <button class="mcard c-ichigo" data-go="setup"><span class="mic" data-ic="vs"></span><span class="mt">AIと対局</span><span class="ms" id="subPlay">9路・13路</span></button>
-        <button class="mcard c-matcha" data-go="plist"><span class="mic" data-ic="q"></span><span class="mt">もんだい</span><span class="ms" id="subProb"></span></button>
-        <button class="mcard c-kinako" data-go="learn"><span class="mic" data-ic="learn"></span><span class="mt">まなぶ</span><span class="ms" id="subLearn"></span></button>
+        <button class="mcard primary" data-go="learn"><span class="mic" data-ic="learn"></span><span class="mt">まなぶ</span><span class="ms" id="subLearn"></span></button>
+        <button class="mcard" data-go="plist"><span class="mic" data-ic="q"></span><span class="mt">もんだい</span><span class="ms" id="subProb"></span></button>
+        <button class="mcard" data-go="setup"><span class="mic" data-ic="vs"></span><span class="mt">AIと対局</span><span class="ms" id="subPlay">9路・13路</span></button>
       </nav>
     </div>
     <footer class="foot">
@@ -58,7 +58,7 @@
         <label class="sw"><input type="checkbox" id="aBar" checked> <span>形勢グラフ</span></label>
       </div>
       <p class="note" id="komiNote">コミ6目半（日本ルール）</p>
-      <button class="big c-ichigo" id="startGame">対局をはじめる</button>
+      <button class="big" id="startGame">対局をはじめる</button>
     </div>
   </section>
 
@@ -75,7 +75,7 @@
         <div class="msg" id="gMsg" aria-live="polite"></div>
         <div class="think" id="gThink" hidden><span></span></div>
         <div class="ctrls" id="gCtrls">
-          <button class="btn c-sky" id="gPass">パス</button>
+          <button class="btn" id="gPass">パス</button>
           <button class="btn" id="gUndo">待った</button>
           <button class="btn" id="gHint">ヒント</button>
           <button class="btn ghosty" id="gResign">投了する</button>

@@ -30,9 +30,36 @@
     }
     return out.join('');
   }
+  const R = 0.44 * C, RY = R * 0.9; // もちの半径（となりの別の石とは少しすき間が空く大きさ）
+  // 連の形：もち（楕円）＋くびれた「のび」＋L字の内側を丸める「水かき」＋2×2の中央
+  function groupShapes(b, stones, inView, X, Y, dy) {
+    const set = new Set(stones), has = p => set.has(p) && inView(p), out = [];
+    const nk = 0.62, st = 0.35, e = 0.92; // くびれの太さ・のびの始まり位置・はじの太さ
+    for (const p of stones) {
+      if (!inView(p)) continue;
+      const cx = X(b.px(p)), cy = Y(b.py(p)) + dy;
+      out.push(`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(R)}" ry="${f(RY)}"/>`);
+      if (has(p + 1)) { // 右へのび
+        const a = cx + st * R, z = cx + C - st * R, m = cx + C / 2;
+        out.push(`<path d="M${f(a)} ${f(cy - e * RY)}Q${f(m)} ${f(cy - nk * RY)} ${f(z)} ${f(cy - e * RY)}L${f(z)} ${f(cy + e * RY)}Q${f(m)} ${f(cy + nk * RY)} ${f(a)} ${f(cy + e * RY)}Z"/>`);
+      }
+      if (has(p + b.W)) { // 下へのび
+        const a = cy + st * RY, z = cy + C - st * RY, m = cy + C / 2;
+        out.push(`<path d="M${f(cx - e * R)} ${f(a)}Q${f(cx - nk * R)} ${f(m)} ${f(cx - e * R)} ${f(z)}L${f(cx + e * R)} ${f(z)}Q${f(cx + nk * R)} ${f(m)} ${f(cx + e * R)} ${f(a)}Z"/>`);
+      }
+      if (has(p + 1) && has(p + b.W) && has(p + b.W + 1)) out.push(`<rect x="${f(cx)}" y="${f(cy)}" width="${f(C)}" height="${f(C)}"/>`);
+      // L字の内側：横どなりとたてどなりが両方なかまで、ななめが空いているとき
+      for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        if (!has(p + sx) || !has(p + sy * b.W) || has(p + sx + sy * b.W)) continue;
+        const P = (u, v) => `${f(cx + sx * u)} ${f(cy + sy * v)}`;
+        out.push(`<path d="M${P(0, 0)}L${P(0.66 * C, 0.74 * RY)}Q${P(0.84 * R, 0.84 * RY)} ${P(0.74 * R, 0.66 * C)}Z"/>`);
+      }
+    }
+    return out.join('');
+  }
   // もち1個（単体・取られる演出・ゴースト用）
   function mochi(cx, cy, col, mood, extra) {
-    const r = 0.46 * C;
+    const r = R;
     return `<g ${extra || ''}><ellipse cx="${f(cx)}" cy="${f(cy + 0.03 * C)}" rx="${f(r)}" ry="${f(r * 0.9)}" class="mo-o"/>` +
       `<ellipse cx="${f(cx)}" cy="${f(cy + 0.03 * C)}" rx="${f(r)}" ry="${f(r * 0.9)}" class="${col === BLACK ? 'mo-b' : 'mo-w'}"/>` +
       `<ellipse cx="${f(cx - 0.15 * C)}" cy="${f(cy - 0.2 * C)}" rx="${f(0.13 * C)}" ry="${f(0.07 * C)}" class="mo-hl" transform="rotate(-20 ${f(cx - 0.15 * C)} ${f(cy - 0.2 * C)})"/>` +
@@ -107,26 +134,20 @@
         }
       }
       // もち（連ごとに合体して描く）
-      const r = 0.46 * C, ry = r * 0.9, dy = 0.03 * C;
+      const r = R, dy = 0.03 * C;
       for (const g of b.groups()) {
         const vis = g.stones.filter(inView);
         if (!vis.length) continue;
         const col = g.color, isDead = vis.some(p => dead.has(p));
         const mood = isDead ? 'dead' : g.libs.length === 1 ? 'atari' : g.libs.length === 2 ? 'calm' : 'happy';
-        const set = new Set(g.stones), shapes = [];
-        for (const p of vis) {
-          const cx = X(b.px(p)), cy = Y(b.py(p)) + dy;
-          shapes.push(`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(r)}" ry="${f(ry)}"/>`);
-          if (set.has(p + 1) && inView(p + 1)) shapes.push(`<rect x="${f(cx)}" y="${f(cy - ry * 0.82)}" width="${f(C)}" height="${f(ry * 1.64)}"/>`);
-          if (set.has(p + b.W) && inView(p + b.W)) shapes.push(`<rect x="${f(cx - r * 0.86)}" y="${f(cy)}" width="${f(r * 1.72)}" height="${f(C)}"/>`);
-        }
+        const set = new Set(g.stones);
         // 顔は重心にいちばん近い石に1つ
         let mx = 0, my = 0; vis.forEach(p => { mx += b.px(p); my += b.py(p); }); mx /= vis.length; my /= vis.length;
         let fp = vis[0], bd = 1e9; for (const p of vis) { const d = (b.px(p) - mx) ** 2 + (b.py(p) - my) ** 2; if (d < bd) { bd = d; fp = p; } }
         const isNew = st.newStone != null && set.has(st.newStone);
         const tx = isNew ? X(b.px(st.newStone)) : 0, ty = isNew ? Y(b.py(st.newStone)) : 0;
         const cls = ['grp', mood === 'atari' && !isDead ? 'shake' : '', isNew ? 'drop' : '', isDead ? 'deadg' : ''].join(' ');
-        const sh = shapes.join('');
+        const sh = groupShapes(b, g.stones, inView, X, Y, dy);
         let hl = '';
         for (const p of vis) { const cx = X(b.px(p)), cy = Y(b.py(p)) + dy; hl += `<ellipse cx="${f(cx - 0.15 * C)}" cy="${f(cy - 0.22 * C)}" rx="${f(0.13 * C)}" ry="${f(0.07 * C)}" class="mo-hl" transform="rotate(-20 ${f(cx - 0.15 * C)} ${f(cy - 0.22 * C)})"/>`; }
         o.push(`<g class="${cls}" style="transform-origin:${f(tx)}px ${f(ty)}px"><g class="mo-o">${sh}</g><g class="${col === BLACK ? 'mo-b' : 'mo-w'}">${sh}</g>${hl}${face(X(b.px(fp)), Y(b.py(fp)) + dy, col, mood, r)}</g>`);

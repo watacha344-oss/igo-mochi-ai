@@ -46,7 +46,7 @@
   }
   const ICONS = {
     vs: `<svg viewBox="0 0 76 76" aria-hidden="true"><g transform="translate(26 40) scale(.95)">${BoardView.mochi(0, 0, BLACK, 'happy')}</g><g transform="translate(51 36) scale(.95)">${BoardView.mochi(0, 0, WHITE, 'calm')}</g></svg>`,
-    q: `<svg viewBox="0 0 76 76" aria-hidden="true"><rect x="8" y="10" width="60" height="58" rx="14" fill="#fff" opacity=".25"/><g transform="translate(38 42)">${BoardView.mochi(0, 0, WHITE, 'atari')}</g><text x="58" y="26" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">?</text></svg>`,
+    q: `<svg viewBox="0 0 76 76" aria-hidden="true"><g transform="translate(36 42)">${BoardView.mochi(0, 0, WHITE, 'atari')}</g><text x="60" y="27" font-size="24" font-weight="800" fill="#c8364d" text-anchor="middle">?</text></svg>`,
     learn: `<svg viewBox="0 0 76 76" aria-hidden="true"><g transform="translate(38 40) scale(1.25)">${teacherSVG().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`
   };
   document.querySelectorAll('[data-ic]').forEach(e => { e.innerHTML = ICONS[e.dataset.ic]; });
@@ -92,7 +92,8 @@
   function renderHome() {
     const b = Board.from(['.......', '.XX..O.', '..X.OXO', '....O..', '.O.....', '..X..X.', '.......']);
     homeBV.render({ b, coords: false, label: 'もちが合体したり、アタリであせったりしている盤' });
-    $('subLearn').textContent = `レッスン ${S.lessons.length} / ${LESSONS.length}`;
+    const nx = LESSONS.findIndex(l => !S.lessons.includes(l.id));
+    $('subLearn').textContent = nx < 0 ? `全${LESSONS.length}レッスン クリア！` : S.lessons.length ? `つづき：レッスン${nx + 1}「${LESSONS[nx].title}」` : `まずはここから・全${LESSONS.length}レッスン`;
     $('subProb').textContent = `せいかい ${S.solved.length} / ${PROBLEMS.length}`;
     const w = Object.values(S.wins).reduce((a, b) => a + b, 0);
     $('subPlay').textContent = w ? `9路・13路　これまで ${w} 勝` : '9路・13路　5人のあいて';
@@ -362,7 +363,7 @@
   // ===== まなぶ =====
   function renderMap() {
     const next = LESSONS.findIndex(l => !S.lessons.includes(l.id));
-    $('map').innerHTML = STAGES.map((st, si) => `<section class="stage c-${st.color}"><h2>${si + 1}. ${esc(st.name)}</h2><p>${esc(st.sub)}</p><div class="path">${LESSONS.map((l, i) => l.stage !== si ? '' : `<button class="lt${S.lessons.includes(l.id) ? ' done' : ''}${i === next ? ' next' : ''}" data-l="${i}"><span class="num">${S.lessons.includes(l.id) ? '✓' : i + 1}</span><span>${esc(l.title)}</span></button>`).join('')}</div></section>`).join('');
+    $('map').innerHTML = STAGES.map((st, si) => `<section class="stage c-${st.color}"><h2>${si + 1}. ${esc(st.name)}</h2><p>${esc(st.sub)}</p><div class="path">${LESSONS.map((l, i) => l.stage !== si ? '' : `<button class="lt${S.lessons.includes(l.id) ? ' done' : ''}${i === next ? ' next' : ''}" data-l="${i}"><span class="num">${S.lessons.includes(l.id) ? '✓' : i + 1}</span><span>${i === next ? '<span class="now">つぎはここ</span>' : ''}${esc(l.title)}</span></button>`).join('')}</div></section>`).join('');
     $('map').querySelectorAll('[data-l]').forEach(b => { b.onclick = () => openLesson(+b.dataset.l); });
   }
   let les = null;
