@@ -16,6 +16,27 @@ python3 -m http.server 8000
 
 ブラウザで http://localhost:8000/ を開きます。
 
+## ホーム画面アプリと自動アップデート（Vercel）
+
+`manifest.webmanifest` と `sw.js` で、スマホのホーム画面に入れて使えます（オフラインでも開けます）。
+
+GitHub に push すると、Vercel が `node tools/build.js` を実行して `dist/` を作ります。
+このとき **版（バージョン）はコミットから自動で決まる**（例：`20261205-ec7060e`）ので、手で番号を上げる必要はありません。
+
+1. push → Vercel が再デプロイ → `sw.js` の中の版が変わる
+2. ホーム画面のアプリを開いた・戻ってきたとき（と30分ごと）に、新しい版を見つけて裏でダウンロード
+3. 対局・もんだい・レッスンの途中でなければ、すぐ入れかえて読みこみ直す。途中なら下にお知らせを出し、その画面を出たときに入れかえる
+
+いま動いている版は、ホームのいちばん下（「版 …」）で確認できます。レッスンともんだいの記録は端末に残ります。
+
+Vercel の設定は `vercel.json` に書いてあります（Framework は Other のまま、Build/Output は上書きしないでください）。
+
+ローカルで本番と同じ動きを試すとき：
+
+```bash
+node tools/build.js && cd dist && python3 -m http.server 8000
+```
+
 ## 詰碁の検証
 
 ```bash
@@ -33,3 +54,6 @@ node tools/verify-lessons.js
 | `js/lessons.js` | 入門レッスン |
 | `js/boardview.js` | もちの描画（SVG） |
 | `js/app.js` | 画面とゲーム進行 |
+| `js/update.js` | 新しい版の検出と入れかえ |
+| `sw.js` | オフライン用キャッシュ（版ごと） |
+| `tools/build.js` | Vercel用ビルド：版を書きこみ `dist/` へ |
