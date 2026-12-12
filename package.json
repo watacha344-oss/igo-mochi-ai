@@ -1,0 +1,12 @@
+{
+  "name": "mochigo",
+  "private": true,
+  "description": "もちご：おもちで覚える、はじめての囲碁",
+  "scripts": {
+    "build": "node tools/build.js"
+  },
+  "devDependencies": {
+    "@fontsource/genjyuu-gothic": "5.3.1",
+    "subset-font": "^2.0.0"
+  }
+}
