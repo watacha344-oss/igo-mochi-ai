@@ -180,5 +180,5 @@
     }
     return { render, rerender: () => last && render(last), el, svg };
   }
-  root.BoardView = { create, mochi, C };
+  root.BoardView = { create, mochi, face, C };
 })(window);

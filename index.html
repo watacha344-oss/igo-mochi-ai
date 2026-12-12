@@ -45,7 +45,7 @@
     <footer class="foot">
       <label class="sw"><input type="checkbox" id="optConfirm"> <span>2回タップで置く（まちがい防止）</span></label>
       <button class="linkbtn" id="resetAll">進み具合をリセット</button>
-      <span class="proto">プロトタイプ版・AIは端末の中で動きます・版 <span id="appVer">__APP_VERSION__</span></span>
+      <span class="proto">版 <span id="appVer">__APP_VERSION__</span></span>
     </footer>
   </section>
 
@@ -56,12 +56,12 @@
       <div class="field"><div class="flabel">あいて</div><div class="levels" id="sLevel"></div></div>
       <div class="field"><div class="flabel">あなたの色</div><div class="seg" id="sColor"><button data-v="1" class="on">黒（先番）</button><button data-v="2">白</button></div></div>
       <div class="field"><div class="flabel">置き石（ハンデ）</div><div class="seg" id="sHandi"><button data-v="0" class="on">なし</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div>
-      <div class="field"><div class="flabel">おたすけ</div>
+      <div class="field"><div class="flabel">おたすけ</div><div class="assist">
         <label class="sw"><input type="checkbox" id="aAtari" checked> <span>アタリをおしえる</span></label>
         <label class="sw"><input type="checkbox" id="aUndo" checked> <span>待った</span></label>
         <label class="sw"><input type="checkbox" id="aHint" checked> <span>ヒント</span></label>
         <label class="sw"><input type="checkbox" id="aBar" checked> <span>形勢グラフ</span></label>
-      </div>
+      </div></div>
       <p class="note" id="komiNote">コミ6目半（日本ルール）</p>
       <button class="big" id="startGame">対局をはじめる</button>
     </div>
@@ -76,7 +76,7 @@
           <div class="pl" id="plB"><span class="pav" data-av="1"></span><span class="pn"></span><span class="pc">アゲハマ <b>0</b></span></div>
           <div class="pl" id="plW"><span class="pav" data-av="2"></span><span class="pn"></span><span class="pc">アゲハマ <b>0</b></span></div>
         </div>
-        <div class="bar" id="gBar" title="形勢"><div class="bar-b"></div><span class="bar-t"></span></div>
+        <div class="gauge" id="gBar"><div class="bar" title="形勢" aria-hidden="true"><div class="bar-b"></div></div><div class="bar-t"></div></div>
         <div class="msg" id="gMsg" aria-live="polite"></div>
         <div class="think" id="gThink" hidden><span></span></div>
         <div class="ctrls" id="gCtrls">
