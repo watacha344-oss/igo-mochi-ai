@@ -46,7 +46,7 @@
   }
   const ICONS = {
     vs: `<svg viewBox="0 0 76 76" aria-hidden="true"><g transform="translate(26 40) scale(.95)">${BoardView.mochi(0, 0, BLACK, 'happy')}</g><g transform="translate(51 36) scale(.95)">${BoardView.mochi(0, 0, WHITE, 'calm')}</g></svg>`,
-    q: `<svg viewBox="0 0 76 76" aria-hidden="true"><g transform="translate(36 42)">${BoardView.mochi(0, 0, WHITE, 'atari')}</g><text x="60" y="27" font-size="24" font-weight="800" fill="#c8364d" text-anchor="middle">?</text></svg>`,
+    q: `<svg viewBox="0 0 76 76" aria-hidden="true"><g transform="translate(36 42)">${BoardView.mochi(0, 0, WHITE, 'atari')}</g><text x="60" y="27" font-size="24" font-weight="800" style="fill:var(--accent-ink)" text-anchor="middle">?</text></svg>`,
     learn: `<svg viewBox="0 0 76 76" aria-hidden="true"><g transform="translate(38 40) scale(1.25)">${teacherSVG().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`
   };
   document.querySelectorAll('[data-ic]').forEach(e => { e.innerHTML = ICONS[e.dataset.ic]; });
@@ -93,7 +93,7 @@
     const b = Board.from(['.......', '.XX..O.', '..X.OXO', '....O..', '.O.....', '..X..X.', '.......']);
     homeBV.render({ b, coords: false, label: 'もちが合体したり、アタリであせったりしている盤' });
     const nx = LESSONS.findIndex(l => !S.lessons.includes(l.id));
-    $('subLearn').textContent = nx < 0 ? `全${LESSONS.length}レッスン クリア！` : S.lessons.length ? `つづき：レッスン${nx + 1}「${LESSONS[nx].title}」` : `まずはここから・全${LESSONS.length}レッスン`;
+    $('subLearn').textContent = nx < 0 ? `全${LESSONS.length}レッスン クリア` : S.lessons.length ? `つづき：レッスン${nx + 1}「${LESSONS[nx].title}」` : `まずはここから・全${LESSONS.length}レッスン`;
     $('subProb').textContent = `せいかい ${S.solved.length} / ${PROBLEMS.length}`;
     const w = Object.values(S.wins).reduce((a, b) => a + b, 0);
     $('subPlay').textContent = w ? `9路・13路　これまで ${w} 勝` : '9路・13路　5人のあいて';
