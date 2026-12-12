@@ -33,8 +33,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || !STAMPED) return;
   const url = new URL(req.url);
 
-  // Google Fonts：キャッシュがあればすぐ返し、うらで更新
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  // 外部のフォント（CDN）：キャッシュがあればすぐ返し、うらで更新
+  if (url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith((async () => {
       const c = await caches.open(FONT_CACHE), hit = await c.match(req);
       const net = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => hit);

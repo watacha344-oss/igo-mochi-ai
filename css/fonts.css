@@ -1,0 +1,18 @@
+/* 源柔ゴシック（Gen Jyuu Gothic）© 自家製フォント工房 / M+ FONTS PROJECT / Adobe ・ SIL Open Font License 1.1
+   このファイルはローカル確認用で、Fontsource（jsDelivr）の全文字入りファイル（1つ約3.5MB）を読みこみます。
+   本番では Vercel のビルド（tools/build.js）が、アプリで使う文字だけに絞ったファイルを
+   /fonts/ に作り、このファイルを書きかえます。 */
+@font-face {
+  font-family: "Genjyuu Gothic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/genjyuu-gothic@5.3.1/files/genjyuu-gothic-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Genjyuu Gothic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/genjyuu-gothic@5.3.1/files/genjyuu-gothic-latin-700-normal.woff2") format("woff2");
+}

@@ -37,6 +37,13 @@ Vercel の設定は `vercel.json` に書いてあります（Framework は Other
 node tools/build.js && cd dist && python3 -m http.server 8000
 ```
 
+## フォント
+
+源柔ゴシック（自家製フォント工房・SIL Open Font License 1.1）を使っています。
+Vercel のビルドで `npm install` → `tools/build.js` が、アプリに出てくる文字だけに絞ったファイル（`/fonts/*.woff2`）を作ります。
+レッスンなどに新しい漢字を足しても、次のビルドで自動的に入ります。
+ローカルで `npm install` せずに開いたときは、`css/fonts.css` が全文字入りの CDN 版を読みこみます。
+
 ## 詰碁の検証
 
 ```bash
