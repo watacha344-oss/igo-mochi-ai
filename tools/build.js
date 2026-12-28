@@ -71,12 +71,14 @@ const list = [];
 list.sort();
 
 const sw = path.join(out, 'sw.js');
+// replacement は関数で渡す。文字列だと $&, $`, $', $$ が特殊展開され、
+// ファイル名などに $ が含まれると sw.js が壊れる（ビルド整合性破壊）。
 fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8')
-  .replace("'__APP_VERSION__'", JSON.stringify(VERSION))
-  .replace('__PRECACHE__', JSON.stringify(list)));
+  .replace("'__APP_VERSION__'", () => JSON.stringify(VERSION))
+  .replace('__PRECACHE__', () => JSON.stringify(list)));
 
 const idx = path.join(out, 'index.html');
-fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replaceAll('__APP_VERSION__', VERSION));
+fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replaceAll('__APP_VERSION__', () => VERSION));
 
 fs.writeFileSync(path.join(out, 'version.json'), JSON.stringify({ version: VERSION }) + '\n');
 console.log(`もちご ${VERSION}：${list.length} ファイルを dist/ に書き出しました`);

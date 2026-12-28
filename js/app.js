@@ -10,7 +10,22 @@
   const KEY = 'mochigo-v1';
   const DEF = { lessons: [], solved: [], weak: [], wins: {}, confirm: matchMedia('(pointer:coarse)').matches, sound: true };
   let S;
-  try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+  // localStorage は壊れていたり型が違うことがある。配列・オブジェクト・真偽値を
+  // 強制して、起動時に includes/filter などで例外→画面が真っ白になるのを防ぐ。
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const p = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    const strArr = v => (Array.isArray(v) ? v.filter(x => typeof x === 'string') : []);
+    S = {
+      ...DEF, ...p,
+      lessons: strArr(p.lessons),
+      solved: strArr(p.solved),
+      weak: strArr(p.weak),
+      wins: (p.wins && typeof p.wins === 'object' && !Array.isArray(p.wins)) ? p.wins : {},
+      confirm: typeof p.confirm === 'boolean' ? p.confirm : DEF.confirm,
+      sound: typeof p.sound === 'boolean' ? p.sound : DEF.sound,
+    };
+  } catch (e) { S = Object.assign({}, DEF); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 保存できない環境でも動く */ } };
 
   // ===== 効果音（WebAudio で合成） =====
