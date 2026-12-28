@@ -49,6 +49,7 @@ Vercel のビルドで `npm install` → `tools/build.js` が、アプリに出�
 ```bash
 node tools/verify.js
 node tools/verify-lessons.js
+node tools/verify-security.js
 ```
 
 ## 構成
